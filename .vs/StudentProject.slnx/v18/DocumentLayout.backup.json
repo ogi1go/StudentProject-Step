@@ -1,0 +1,117 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ilusha\\source\\repos\\StudentProject\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{894B6BB0-FB92-F5BE-7848-EBFDA416EBFB}|StudentProject\\StudentProject.csproj|c:\\users\\ilusha\\source\\repos\\studentproject\\studentproject\\interfaces\\ihuman.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{894B6BB0-FB92-F5BE-7848-EBFDA416EBFB}|StudentProject\\StudentProject.csproj|solutionrelative:studentproject\\interfaces\\ihuman.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{894B6BB0-FB92-F5BE-7848-EBFDA416EBFB}|StudentProject\\StudentProject.csproj|c:\\users\\ilusha\\source\\repos\\studentproject\\studentproject\\utils\\jsonfileutil.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{894B6BB0-FB92-F5BE-7848-EBFDA416EBFB}|StudentProject\\StudentProject.csproj|solutionrelative:studentproject\\utils\\jsonfileutil.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{894B6BB0-FB92-F5BE-7848-EBFDA416EBFB}|StudentProject\\StudentProject.csproj|c:\\users\\ilusha\\source\\repos\\studentproject\\studentproject\\interfaces\\ifileutils.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{894B6BB0-FB92-F5BE-7848-EBFDA416EBFB}|StudentProject\\StudentProject.csproj|solutionrelative:studentproject\\interfaces\\ifileutils.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{894B6BB0-FB92-F5BE-7848-EBFDA416EBFB}|StudentProject\\StudentProject.csproj|c:\\users\\ilusha\\source\\repos\\studentproject\\studentproject\\services\\studentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{894B6BB0-FB92-F5BE-7848-EBFDA416EBFB}|StudentProject\\StudentProject.csproj|solutionrelative:studentproject\\services\\studentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{894B6BB0-FB92-F5BE-7848-EBFDA416EBFB}|StudentProject\\StudentProject.csproj|c:\\users\\ilusha\\source\\repos\\studentproject\\studentproject\\models\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{894B6BB0-FB92-F5BE-7848-EBFDA416EBFB}|StudentProject\\StudentProject.csproj|solutionrelative:studentproject\\models\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{894B6BB0-FB92-F5BE-7848-EBFDA416EBFB}|StudentProject\\StudentProject.csproj|c:\\users\\ilusha\\source\\repos\\studentproject\\studentproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{894B6BB0-FB92-F5BE-7848-EBFDA416EBFB}|StudentProject\\StudentProject.csproj|solutionrelative:studentproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "JsonFileUtil.cs",
+              "DocumentMoniker": "C:\\Users\\ilusha\\source\\repos\\StudentProject\\StudentProject\\Utils\\JsonFileUtil.cs",
+              "RelativeDocumentMoniker": "StudentProject\\Utils\\JsonFileUtil.cs",
+              "ToolTip": "C:\\Users\\ilusha\\source\\repos\\StudentProject\\StudentProject\\Utils\\JsonFileUtil.cs",
+              "RelativeToolTip": "StudentProject\\Utils\\JsonFileUtil.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-18T15:27:55.953Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "IHuman.cs",
+              "DocumentMoniker": "C:\\Users\\ilusha\\source\\repos\\StudentProject\\StudentProject\\Interfaces\\IHuman.cs",
+              "RelativeDocumentMoniker": "StudentProject\\Interfaces\\IHuman.cs",
+              "ToolTip": "C:\\Users\\ilusha\\source\\repos\\StudentProject\\StudentProject\\Interfaces\\IHuman.cs",
+              "RelativeToolTip": "StudentProject\\Interfaces\\IHuman.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-18T15:19:22.588Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IFileUtils.cs",
+              "DocumentMoniker": "C:\\Users\\ilusha\\source\\repos\\StudentProject\\StudentProject\\Interfaces\\IFileUtils.cs",
+              "RelativeDocumentMoniker": "StudentProject\\Interfaces\\IFileUtils.cs",
+              "ToolTip": "C:\\Users\\ilusha\\source\\repos\\StudentProject\\StudentProject\\Interfaces\\IFileUtils.cs",
+              "RelativeToolTip": "StudentProject\\Interfaces\\IFileUtils.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-18T14:57:51.314Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "StudentService.cs",
+              "DocumentMoniker": "C:\\Users\\ilusha\\source\\repos\\StudentProject\\StudentProject\\Services\\StudentService.cs",
+              "RelativeDocumentMoniker": "StudentProject\\Services\\StudentService.cs",
+              "ToolTip": "C:\\Users\\ilusha\\source\\repos\\StudentProject\\StudentProject\\Services\\StudentService.cs",
+              "RelativeToolTip": "StudentProject\\Services\\StudentService.cs",
+              "ViewState": "AgIAAH0AAAAAAAAAAADwv48AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-18T14:56:28.16Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Student.cs",
+              "DocumentMoniker": "C:\\Users\\ilusha\\source\\repos\\StudentProject\\StudentProject\\Models\\Student.cs",
+              "RelativeDocumentMoniker": "StudentProject\\Models\\Student.cs",
+              "ToolTip": "C:\\Users\\ilusha\\source\\repos\\StudentProject\\StudentProject\\Models\\Student.cs",
+              "RelativeToolTip": "StudentProject\\Models\\Student.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAmwAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-18T14:45:55.106Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ilusha\\source\\repos\\StudentProject\\StudentProject\\Program.cs",
+              "RelativeDocumentMoniker": "StudentProject\\Program.cs",
+              "ToolTip": "C:\\Users\\ilusha\\source\\repos\\StudentProject\\StudentProject\\Program.cs",
+              "RelativeToolTip": "StudentProject\\Program.cs",
+              "ViewState": "AgIAAKgBAAAAAAAAAAAIwNIBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-18T14:38:20.182Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

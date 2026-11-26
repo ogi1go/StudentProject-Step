@@ -1,0 +1,15 @@
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\bin\Debug\net10.0\StudentProject.exe
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\bin\Debug\net10.0\StudentProject.deps.json
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\bin\Debug\net10.0\StudentProject.runtimeconfig.json
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\bin\Debug\net10.0\StudentProject.dll
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\bin\Debug\net10.0\StudentProject.pdb
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\StudentProject.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\StudentProject.AssemblyInfoInputs.cache
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\StudentProject.AssemblyInfo.cs
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\StudentProject.csproj.CoreCompileInputs.cache
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\StudentProject.dll
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\refint\StudentProject.dll
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\StudentProject.pdb
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\StudentProject.genruntimeconfig.cache
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\ref\StudentProject.dll
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\StudentP.5672D15A.Up2Date

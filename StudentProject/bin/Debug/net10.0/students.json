@@ -1,0 +1,18 @@
+[
+  {
+    "id": 15415,
+    "firstName": "ilia",
+    "lastName": "jijelava",
+    "birthDate": "2004-08-03T00:00:00",
+    "email": "bukhutijijelava@gmail.com",
+    "password": "koko1234koko",
+    "studentNumber": "AT-101",
+    "enrolledCurse": 0,
+    "enrollmentDate": "2026-11-20T00:00:00+04:00",
+    "rollNumber": 51,
+    "gpa": 3,
+    "grades": [
+      55
+    ]
+  }
+]
