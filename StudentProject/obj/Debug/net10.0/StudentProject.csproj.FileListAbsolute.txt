@@ -13,3 +13,4 @@ C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\Stu
 C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\StudentProject.genruntimeconfig.cache
 C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\ref\StudentProject.dll
 C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\StudentP.5672D15A.Up2Date
+C:\Users\ilusha\source\repos\StudentProject\StudentProject\obj\Debug\net10.0\StudentProject.sourcelink.json

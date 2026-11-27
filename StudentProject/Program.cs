@@ -75,8 +75,6 @@ static void AddNewStudent(StudentService service)
     string firstName = ReadName("First name: ");
     string lastName = ReadName("Last name: ");
     DateTime birthDate = ReadBirthDate("Birth date (YYYY-MM-DD): ");
-    string email = ReadEmail("Email: ");
-    string password = ReadPassword("Password (min 4 chars, no spaces): ");
 
     string studentNumber = ReadValidatedString("Student number (e.g. ST-101): ", raw =>
     {
@@ -89,7 +87,6 @@ static void AddNewStudent(StudentService service)
 
     Curse curse = ReadCurse();
     int rollNumber = ReadPositiveInt("Roll number: ");
-    double gpa = ReadDoubleInRange("GPA (0.0 - 4.0): ", 0.0, 4.0);
 
     var grades = new List<double>();
     double initialGrade = ReadDoubleInRange("Initial grade (0 - 100, or -1 to skip): ", -1.0, 100.0);
@@ -103,11 +100,8 @@ static void AddNewStudent(StudentService service)
         firstName: firstName,
         lastName: lastName,
         birthDate: birthDate,
-        email: email,
-        password: password,
         studentNumber: studentNumber,
         enrolledCurse: curse,
-        gpa: gpa,
         rollNumber: rollNumber,
         grades: grades
     );
@@ -129,7 +123,7 @@ static void ShowAllStudents(StudentService service)
         return;
     }
 
-    Console.WriteLine($"{"#",-4} {"ID",-5} {"Full Name",-24} {"Number",-12} {"Course",-16} {"GPA",-6} {"Average",-8} {"Grades"}");
+    Console.WriteLine($"{"#",-4} {"ID",-5} {"Full Name",-24} {"Number",-12} {"Course",-16} {"Average",-8} {"Grades"}");
     Console.WriteLine(new string('-', 95));
 
     for (int i = 0; i < students.Count; i++)
@@ -148,7 +142,6 @@ static void ShowAllStudents(StudentService service)
             $"{fullName,-24} " +
             $"{s.StudentNumber,-12} " +
             $"{s.EnrolledCurse,-16} " +
-            $"{s.GPA,-6:0.##} " +
             $"{s.CalculatedGrade,-8:0.##} " +
             $"{gradesStr}"
         );
@@ -332,12 +325,10 @@ static void PrintStudentDetails(int listIndex, Student s)
     Console.WriteLine($"ID              : {s.Id}");
     Console.WriteLine($"Name            : {s.FirstName} {s.LastName}");
     Console.WriteLine($"Birth Date      : {s.BirthDate:yyyy-MM-dd} (Age: {((IHuman)s).Age})");
-    Console.WriteLine($"Email           : {s.Email}");
     Console.WriteLine($"Student Number  : {s.StudentNumber}");
     Console.WriteLine($"Course          : {s.EnrolledCurse}");
     Console.WriteLine($"Roll Number     : {s.RollNumber}");
     Console.WriteLine($"Enrollment Date : {s.EnrollmentDate:yyyy-MM-dd}");
-    Console.WriteLine($"GPA             : {s.GPA:0.##}");
     Console.WriteLine($"Average Grade   : {s.CalculatedGrade:0.##}");
     Console.WriteLine("Grades          : " + (s.Grades.Count > 0
         ? string.Join(", ", s.Grades.Select(g => g.ToString("0.##", CultureInfo.InvariantCulture)))
@@ -356,8 +347,6 @@ static Curse ReadCurse()
     int choice = ReadIntInRange($"Course number (1..{values.Length}): ", 1, values.Length);
     return values[choice - 1];
 }
-
-// --- Validation Helpers ---
 
 static string ReadValidatedString(string prompt, Func<string, string?> validator)
 {
@@ -380,20 +369,6 @@ static string ReadName(string prompt) =>
             return "Name must be between 2 and 50 characters.";
         if (!Regex.IsMatch(raw, @"^[\p{L}\-'\s]+$"))
             return "Name can only contain letters, spaces, hyphens, or apostrophes.";
-        return null;
-    });
-
-static string ReadEmail(string prompt) =>
-    ReadValidatedString(prompt, raw =>
-        StudentService.IsValidEmail(raw) ? null : "Please enter a valid email (e.g. name@example.com).");
-
-static string ReadPassword(string prompt) =>
-    ReadValidatedString(prompt, raw =>
-    {
-        if (raw.Length < 4 || raw.Length > 64)
-            return "Password must be between 4 and 64 characters.";
-        if (raw.Contains(' '))
-            return "Password cannot contain spaces.";
         return null;
     });
 
@@ -458,7 +433,7 @@ static DateTime ReadBirthDate(string prompt)
         }
 
         var minDate = new DateTime(1920, 1, 1);
-        var maxDate = DateTime.Today.AddYears(-14); // Minimum realistic student age: 14
+        var maxDate = DateTime.Today.AddYears(-14);
         if (date < minDate || date > maxDate)
         {
             Console.WriteLine($"[Invalid input] Date must be between {minDate:yyyy-MM-dd} and {maxDate:yyyy-MM-dd}.");

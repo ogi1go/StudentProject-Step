@@ -6,8 +6,6 @@ internal interface IHuman
     string FirstName { get; set; }
     string LastName { get; set; }
     DateTime BirthDate { get; }
-    string Email { get; set; }
-    string Password { get; set; }
 
 
     public int Age

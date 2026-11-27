@@ -41,12 +41,6 @@ internal class StudentService
         if (string.IsNullOrWhiteSpace(student.FirstName) || string.IsNullOrWhiteSpace(student.LastName))
             return (false, "First name and last name are required.");
 
-        if (!IsValidEmail(student.Email))
-            return (false, "Invalid email format.");
-
-        if (string.IsNullOrWhiteSpace(student.Password) || student.Password.Length < 4)
-            return (false, "Password must be at least 4 characters long.");
-
         if (string.IsNullOrWhiteSpace(student.StudentNumber))
             return (false, "Student number is required.");
 
@@ -55,9 +49,6 @@ internal class StudentService
 
         if (student.RollNumber <= 0)
             return (false, "Roll number must be a positive number.");
-
-        if (student.GPA < 0.0 || student.GPA > 4.0)
-            return (false, "GPA must be between 0.0 and 4.0.");
 
         if (student.BirthDate > DateTime.Today || student.BirthDate < new DateTime(1920, 1, 1))
             return (false, "Birth date is out of valid range.");
@@ -139,11 +130,6 @@ internal class StudentService
         return _students.AsReadOnly();
     }
 
-    public static bool IsValidEmail(string? email)
-    {
-        if (string.IsNullOrWhiteSpace(email))
-            return false;
 
-        return Regex.IsMatch(email.Trim(), @"^[^@\s]+@[^@\s]+\.[^@\s]+$");
-    }
+
 }

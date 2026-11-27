@@ -1,18 +1,40 @@
 [
   {
-    "id": 15415,
-    "firstName": "ilia",
-    "lastName": "jijelava",
-    "birthDate": "2004-08-03T00:00:00",
-    "email": "bukhutijijelava@gmail.com",
-    "password": "koko1234koko",
     "studentNumber": "AT-101",
     "enrolledCurse": 0,
     "enrollmentDate": "2026-11-20T00:00:00+04:00",
     "rollNumber": 51,
-    "gpa": 3,
     "grades": [
       55
-    ]
+    ],
+    "id": 15415,
+    "firstName": "ilia",
+    "lastName": "jijelava",
+    "birthDate": "2004-08-03T00:00:00"
+  },
+  {
+    "studentNumber": "IF-52",
+    "enrolledCurse": 4,
+    "enrollmentDate": "2026-11-27T00:00:00+04:00",
+    "rollNumber": 3,
+    "grades": [
+      65,
+      52
+    ],
+    "id": 4,
+    "firstName": "ilia",
+    "lastName": "fame",
+    "birthDate": "2003-05-03T00:00:00"
+  },
+  {
+    "studentNumber": "a21",
+    "enrolledCurse": 2,
+    "enrollmentDate": "2026-11-27T00:00:00+04:00",
+    "rollNumber": 52,
+    "grades": [],
+    "id": 1231,
+    "firstName": "boss",
+    "lastName": "mefe",
+    "birthDate": "2001-11-12T00:00:00"
   }
 ]
