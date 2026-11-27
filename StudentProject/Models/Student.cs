@@ -1,5 +1,4 @@
-﻿using System.Net.Mail;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using StudentProject.Interfaces;
 
@@ -16,24 +15,15 @@ internal enum Curse
 
 internal class Student : Human
 {
-  
     private string _studentNumber = string.Empty;
     private Curse _enrolledCurse;
-    private DateTime _enrollmentDate;
+    private DateOnly _enrollmentDate;
     private int _rollNumber;
     private List<double> _grades = new();
-
-    private static readonly Regex NameRegex =
-        new(@"^[\p{L}][\p{L}\s\-']*$", RegexOptions.Compiled);
 
     private static readonly Regex StudentNumberRegex =
         new(@"^[A-Za-z0-9\-_]{2,20}$", RegexOptions.Compiled);
 
-    // validaciebi da propebi
-  
-
-
-    
     public string StudentNumber
     {
         get => _studentNumber;
@@ -63,15 +53,18 @@ internal class Student : Human
         }
     }
 
-    public DateTime EnrollmentDate
+    public DateOnly EnrollmentDate
     {
         get => _enrollmentDate;
         set
         {
-            if (value.Date > DateTime.Today || value.Date < new DateTime(1950, 1, 1))
+            var today = DateOnly.FromDateTime(DateTime.Today);
+            var minDate = new DateOnly(1950, 1, 1);
+
+            if (value > today || value < minDate)
                 throw new ArgumentOutOfRangeException(nameof(EnrollmentDate), "Invalid enrollment date.");
 
-            _enrollmentDate = value.Date;
+            _enrollmentDate = value;
         }
     }
 
@@ -87,7 +80,6 @@ internal class Student : Human
         }
     }
 
- 
     public List<double> Grades
     {
         get => _grades;
@@ -118,37 +110,43 @@ internal class Student : Human
         }
     }
 
-  
     public Student()
     {
-        _enrollmentDate = DateTime.Today;
+        _enrollmentDate = DateOnly.FromDateTime(DateTime.Today);
         _grades = new List<double>();
     }
-    
+
     public Student(
         int id,
         string firstName,
         string lastName,
-        DateTime birthDate,
+        DateOnly birthDate,
         string studentNumber,
         Curse enrolledCurse,
         int rollNumber,
         List<double> grades)
-        : this(id, firstName, lastName, birthDate, studentNumber, enrolledCurse, DateTime.Today, rollNumber, grades)
+        : this(
+            id,
+            firstName,
+            lastName,
+            birthDate,
+            studentNumber,
+            enrolledCurse,
+            DateOnly.FromDateTime(DateTime.Today),
+            rollNumber,
+            grades)
     {
     }
 
-    // es json costructor magari
     [JsonConstructor]
     public Student(
         int id,
         string firstName,
         string lastName,
-        DateTime birthDate,
-
+        DateOnly birthDate,
         string studentNumber,
         Curse enrolledCurse,
-        DateTime enrollmentDate,
+        DateOnly enrollmentDate,
         int rollNumber,
         List<double> grades)
     {
@@ -156,12 +154,10 @@ internal class Student : Human
         FirstName = firstName;
         LastName = lastName;
         BirthDate = birthDate;
- 
         StudentNumber = studentNumber;
         EnrolledCurse = enrolledCurse;
-        EnrollmentDate = enrollmentDate == default ? DateTime.Today : enrollmentDate;
+        EnrollmentDate = enrollmentDate == default ? DateOnly.FromDateTime(DateTime.Today) : enrollmentDate;
         RollNumber = rollNumber;
         Grades = grades ?? new List<double>();
     }
-
 }

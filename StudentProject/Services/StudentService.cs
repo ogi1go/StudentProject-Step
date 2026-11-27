@@ -1,5 +1,4 @@
-﻿using System.Text.RegularExpressions;
-using StudentProject.Models;
+﻿using StudentProject.Models;
 
 namespace StudentProject.Services;
 
@@ -15,7 +14,7 @@ internal class StudentService
         _fileUtils = new JsonFileUtils();
         _students = _fileUtils.Read<List<Student>>(_filePath) ?? new List<Student>();
     }
-    //aseivebs fileshi
+
     private void SaveChanges()
     {
         _fileUtils.Write(_filePath, _students);
@@ -26,7 +25,7 @@ internal class StudentService
     public bool IsStudentNumberTaken(string studentNumber) =>
         !string.IsNullOrWhiteSpace(studentNumber) &&
         _students.Any(s => s.StudentNumber.Equals(studentNumber.Trim(), StringComparison.OrdinalIgnoreCase));
-    //strudentebis damateba
+
     public (bool Success, string ErrorMessage) AddStudent(Student student)
     {
         if (student == null)
@@ -50,17 +49,20 @@ internal class StudentService
         if (student.RollNumber <= 0)
             return (false, "Roll number must be a positive number.");
 
-        if (student.BirthDate > DateTime.Today || student.BirthDate < new DateTime(1920, 1, 1))
+        var minBirthDate = new DateOnly(1920, 1, 1);
+        var maxBirthDate = DateOnly.FromDateTime(DateTime.Today.AddYears(-14));
+
+        if (student.BirthDate < minBirthDate || student.BirthDate > maxBirthDate)
             return (false, "Birth date is out of valid range.");
 
-        if (student.Grades.Any(g => g < 0.0 || g > 100.0))
+        if (student.Grades.Any(g => double.IsNaN(g) || double.IsInfinity(g) || g < 0.0 || g > 100.0))
             return (false, "Grades must be between 0 and 100.");
 
         _students.Add(student);
         SaveChanges();
         return (true, string.Empty);
     }
-    //shlis
+
     public bool RemoveStudentById(int studentId)
     {
         var student = _students.FirstOrDefault(s => s.Id == studentId);
@@ -71,7 +73,7 @@ internal class StudentService
         SaveChanges();
         return true;
     }
-    //igebs
+
     public Student? GetByStudentNumber(string studentNumber)
     {
         if (string.IsNullOrWhiteSpace(studentNumber))
@@ -83,7 +85,7 @@ internal class StudentService
 
     public bool AddGradeToStudent(int studentId, double grade)
     {
-        if (grade < 0.0 || grade > 100.0)
+        if (double.IsNaN(grade) || double.IsInfinity(grade) || grade < 0.0 || grade > 100.0)
             return false;
 
         var student = _students.FirstOrDefault(s => s.Id == studentId);
@@ -97,7 +99,7 @@ internal class StudentService
 
     public bool AddGradeToStudent(string studentNumber, double grade)
     {
-        if (grade < 0.0 || grade > 100.0)
+        if (double.IsNaN(grade) || double.IsInfinity(grade) || grade < 0.0 || grade > 100.0)
             return false;
 
         var student = GetByStudentNumber(studentNumber);
@@ -111,7 +113,7 @@ internal class StudentService
 
     public bool UpdateStudentGrade(int studentId, int gradeIndex, double newGrade)
     {
-        if (newGrade < 0.0 || newGrade > 100.0)
+        if (double.IsNaN(newGrade) || double.IsInfinity(newGrade) || newGrade < 0.0 || newGrade > 100.0)
             return false;
 
         var student = _students.FirstOrDefault(s => s.Id == studentId);
@@ -129,7 +131,4 @@ internal class StudentService
     {
         return _students.AsReadOnly();
     }
-
-
-
 }

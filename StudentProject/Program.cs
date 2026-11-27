@@ -74,7 +74,7 @@ static void AddNewStudent(StudentService service)
 
     string firstName = ReadName("First name: ");
     string lastName = ReadName("Last name: ");
-    DateTime birthDate = ReadBirthDate("Birth date (YYYY-MM-DD): ");
+    DateOnly birthDate = ReadBirthDate("Birth date (YYYY-MM-DD): ");
 
     string studentNumber = ReadValidatedString("Student number (e.g. ST-101): ", raw =>
     {
@@ -420,20 +420,20 @@ static double ReadDoubleInRange(string prompt, double min, double max)
     }
 }
 
-static DateTime ReadBirthDate(string prompt)
+static DateOnly ReadBirthDate(string prompt)
 {
     while (true)
     {
         Console.Write(prompt);
         string? raw = Console.ReadLine()?.Trim();
-        if (!DateTime.TryParseExact(raw, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date))
+        if (!DateOnly.TryParseExact(raw, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateOnly date))
         {
             Console.WriteLine("[Invalid input] Use YYYY-MM-DD format (e.g. 2006-09-15).");
             continue;
         }
 
-        var minDate = new DateTime(1920, 1, 1);
-        var maxDate = DateTime.Today.AddYears(-14);
+        var minDate = new DateOnly(1920, 1, 1);
+        var maxDate = DateOnly.FromDateTime(DateTime.Today.AddYears(-14));
         if (date < minDate || date > maxDate)
         {
             Console.WriteLine($"[Invalid input] Date must be between {minDate:yyyy-MM-dd} and {maxDate:yyyy-MM-dd}.");

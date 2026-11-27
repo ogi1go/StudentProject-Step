@@ -1,7 +1,5 @@
-﻿
+﻿using System.Text.RegularExpressions;
 using StudentProject.Interfaces;
-using System.Security.Cryptography;
-using System.Text.RegularExpressions;
 
 namespace StudentProject.Models;
 
@@ -10,9 +8,15 @@ internal abstract class Human : IHuman
     private int _id;
     private string _firstName = string.Empty;
     private string _lastName = string.Empty;
-    private DateTime _birthDate;
+    private DateOnly _birthDate;
+
     private static readonly Regex NameRegex =
-    new(@"^[\p{L}][\p{L}\s\-']*$", RegexOptions.Compiled);
+        new(@"^[\p{L}][\p{L}\s\-']*$", RegexOptions.Compiled);
+
+    protected Human()
+    {
+        _birthDate = DateOnly.FromDateTime(DateTime.Today.AddYears(-18));
+    }
 
     public int Id
     {
@@ -20,7 +24,7 @@ internal abstract class Human : IHuman
         set
         {
             if (value <= 0)
-                throw new ArgumentOutOfRangeException(nameof(Id), "Student ID must be a positive number.");
+                throw new ArgumentOutOfRangeException(nameof(Id), "ID must be a positive number.");
 
             _id = value;
         }
@@ -66,24 +70,20 @@ internal abstract class Human : IHuman
         }
     }
 
-    public DateTime BirthDate
+    public DateOnly BirthDate
     {
         get => _birthDate;
         set
         {
-            var minDate = new DateTime(1920, 1, 1);
-            var maxDate = DateTime.Today.AddYears(-14);
+            var minDate = new DateOnly(1920, 1, 1);
+            var maxDate = DateOnly.FromDateTime(DateTime.Today.AddYears(-14));
 
-            if (value.Date < minDate || value.Date > maxDate)
+            if (value < minDate || value > maxDate)
                 throw new ArgumentOutOfRangeException(
                     nameof(BirthDate),
                     $"Birth date must be between {minDate:yyyy-MM-dd} and {maxDate:yyyy-MM-dd}.");
 
-            _birthDate = value.Date;
+            _birthDate = value;
         }
-    }
-    public Human()
-    {
-        _birthDate = DateTime.Today.AddYears(-18);
     }
 }

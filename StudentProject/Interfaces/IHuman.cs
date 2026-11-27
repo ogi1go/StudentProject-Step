@@ -5,20 +5,20 @@ internal interface IHuman
     int Id { get; set; }
     string FirstName { get; set; }
     string LastName { get; set; }
-    DateTime BirthDate { get; }
-
+    DateOnly BirthDate { get; }
 
     public int Age
     {
         get
         {
-            var today = DateTime.Today;
+            var today = DateOnly.FromDateTime(DateTime.Today);
             var age = today.Year - BirthDate.Year;
 
-            if (BirthDate.Date > today.AddYears(-age))
+            if (BirthDate > today.AddYears(-age))
             {
                 age--;
             }
+
             return age;
         }
     }
